@@ -1,71 +1,71 @@
 # Steam Controller Big Picture
 
-Kleines Windows-Programm für den Steam Controller von 2026. Es ist für die Verbindung über den mitgelieferten Puck gedacht.
+A small Windows utility for the 2026 Steam Controller. It is intended for the connection through the included Puck.
 
-Wenn Steam beendet ist, startet ein kurzer Druck auf die Steam-Taste Steam im Big-Picture-Modus.
+When Steam is closed, a short press of the Steam button starts Steam in Big Picture mode.
 
-## Voraussetzungen
+## Requirements
 
-- Windows 10 oder Windows 11
+- Windows 10 or Windows 11
 - Steam
-- Steam Controller (2026), verbunden über den Puck
+- Steam Controller (2026), connected through the Puck
 
 ## Installation
 
-1. Das ZIP von der [Release-Seite](https://github.com/forbidden-kiwi/SteamControllerBigPicture/releases) herunterladen und entpacken.
-2. PowerShell im entpackten Ordner öffnen.
-3. Installation starten:
+1. Download the ZIP from the [release page](https://github.com/forbidden-kiwi/SteamControllerBigPicture/releases) and extract it.
+2. Open PowerShell in the extracted folder.
+3. Run the installer:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Das Programm liegt danach unter `%LOCALAPPDATA%\SteamPuckButton\SteamPuckButton.exe`. Es startet bei der Windows-Anmeldung über die Aufgabe `SteamPuckButton`.
+The program is then installed at `%LOCALAPPDATA%\SteamPuckButton\SteamPuckButton.exe`. It starts at Windows sign-in through the scheduled task `SteamPuckButton`.
 
-Die EXE ist nicht signiert. Falls Windows SmartScreen nachfragt, die Datei nur verwenden, wenn sie aus diesem Release stammt.
+The EXE is unsigned. If Windows SmartScreen asks for confirmation, use the file only if it came from this release.
 
-## Bedienung
+## Usage
 
-1. Steam vollständig beenden, auch über das Symbol neben der Uhr mit **Steam beenden**.
-2. Den Controller mit der Steam-Taste einschalten und warten, bis die LED weiß leuchtet.
-3. Die Steam-Taste einmal kurz drücken und wieder loslassen.
+1. Exit Steam completely, including **Exit Steam** from the icon next to the clock.
+2. Turn the controller on with the Steam button and wait until the LED is white.
+3. Press the Steam button once, briefly, and release it.
 
-Der Druck, mit dem der Controller eingeschaltet wird, startet Steam noch nicht. Kombinationen wie Steam+Y oder Steam mit einem Stick starten Steam ebenfalls nicht.
+The press that turns the controller on does not start Steam yet. Combinations such as Steam+Y, or Steam together with a stick, do not start Steam either.
 
-Wenn Steam schon läuft, hält sich das Programm zurück. Dann gilt das normale Verhalten von Steam: Die Steam-Taste holt Steam nach vorn, ein weiterer Druck öffnet Big Picture, sofern **Guide-Taste legt Fokus auf Steam** eingeschaltet ist.
+If Steam is already running, this program stays out of the way. Steam then uses its normal button behavior: the Steam button brings Steam to the front, and a second press opens Big Picture, as long as **Guide Button Focuses Steam** is enabled.
 
-## Protokoll
+## Log
 
-Das Programm schreibt nach:
+The program writes to:
 
 ```text
 %LOCALAPPDATA%\SteamPuckButton\SteamPuckButton.log
 ```
 
-## Beenden und Entfernen
+## Stop and uninstall
 
-Laufendes Programm beenden:
+Stop the running program:
 
 ```powershell
 & "$env:LOCALAPPDATA\SteamPuckButton\SteamPuckButton.exe" --stop
 ```
 
-Vollständig entfernen:
+Remove it completely:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-## Selbst bauen
+## Build from source
 
-Dafür reicht der C#-Compiler von .NET Framework 4, der unter Windows normalerweise schon vorhanden ist:
+The C# compiler from .NET Framework 4 is enough. It is normally already present on Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Die fertige Datei liegt danach unter `dist\SteamPuckButton.exe`.
+The built file is then at `dist\SteamPuckButton.exe`.
 
-## Lizenz
+## License
 
 MIT
